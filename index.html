@@ -1,1 +1,51 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Sarawak Election 2026 DUN Atlas</title></head><body><h1>Sarawak Election 2026 DUN Atlas</h1><p>Publishing initial site files.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a111b">
+  <title>Sarawak Election 2026 — DUN Atlas</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a111b;color:#e8eef6;font:16px/1.5 system-ui,sans-serif;padding:24px}
+    main{max-width:620px;text-align:center;background:#111c29;border:1px solid #26384b;border-radius:18px;padding:30px}
+    h1{margin:0 0 10px;font-size:clamp(24px,5vw,36px)}p{color:#9cadbf;margin:8px 0}
+    .spin{width:26px;height:26px;border:3px solid #33485d;border-top-color:#8db9ff;border-radius:50%;margin:22px auto 0;animation:r .8s linear infinite}
+    @keyframes r{to{transform:rotate(360deg)}}#error{color:#ffb6a8;white-space:pre-wrap}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sarawak Election 2026</h1>
+    <p id="message">Loading the interactive DUN atlas…</p>
+    <div class="spin" id="spinner"></div>
+    <p id="error"></p>
+  </main>
+  <script>
+    (async function () {
+      const message = document.getElementById("message");
+      const spinner = document.getElementById("spinner");
+      const error = document.getElementById("error");
+      try {
+        if (!("DecompressionStream" in window)) {
+          throw new Error("This browser does not support gzip decompression. Please use a recent version of Firefox, Chrome, or Edge.");
+        }
+        const response = await fetch("./atlas.gz.b64", { cache: "no-store" });
+        if (!response.ok) throw new Error("Could not retrieve atlas data (HTTP " + response.status + ").");
+        const encoded = (await response.text()).replace(/\\s/g, "");
+        const binary = atob(encoded);
+        const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+        const html = await new Response(stream).text();
+        if (!html.startsWith("<!doctype html>")) throw new Error("The atlas payload did not decode correctly.");
+        document.open();
+        document.write(html);
+        document.close();
+      } catch (err) {
+        spinner.style.display = "none";
+        message.textContent = "The atlas could not be loaded.";
+        error.textContent = err && err.message ? err.message : String(err);
+      }
+    })();
+  </script>
+</body>
+</html>
