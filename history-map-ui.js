@@ -173,7 +173,9 @@
   }
 
   function installControl() {
-    if (control || !state.layer) return;
+    // The year selector is useful even when the external boundary source is
+    // unavailable. Do not make the control depend on state.layer existing.
+    if (control || !map) return;
     control = L.control({ position: "topright" });
     control.onAdd = () => {
       root = L.DomUtil.create("div", "history-map-control");
@@ -236,6 +238,7 @@
     refreshHistoricalData();
   }
   map.on("layeradd", () => queueMicrotask(installControl));
+  // Install immediately; polygon loading is asynchronous and may fail.
   installControl();
 
   const detail = document.getElementById("detail");
