@@ -161,6 +161,8 @@
     })
     .then(data => {
       historyData = data;
+      window.__sarawakHistoryData = data;
+      window.dispatchEvent(new Event("sarawak-history-ready"));
       mountHistory();
     })
     .catch(error => {
