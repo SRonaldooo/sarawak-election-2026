@@ -206,7 +206,7 @@
   }
 
   window.addEventListener("sarawak-history-ready", refreshHistoricalData);
-  map.on("layeradd", installControl);
+  map.on("layeradd", () => queueMicrotask(installControl));
   installControl();
 
   const detail = document.getElementById("detail");
