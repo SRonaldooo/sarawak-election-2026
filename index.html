@@ -31,7 +31,7 @@
         }
         const response = await fetch("./atlas.gz.b64", { cache: "no-store" });
         if (!response.ok) throw new Error("Could not retrieve atlas data (HTTP " + response.status + ").");
-        const encoded = (await response.text()).replace(/\\s/g, "");
+        const encoded = (await response.text()).trim();
         const binary = atob(encoded);
         const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
         const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
