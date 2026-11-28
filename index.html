@@ -37,8 +37,12 @@
         const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
         const html = await new Response(stream).text();
         if (!html.startsWith("<!doctype html>")) throw new Error("The atlas payload did not decode correctly.");
+        const oldTiles = "L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);";
+        const newTiles = "L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{subdomains:['a','b','c'],maxZoom:19,attribution:'&copy; <a href=\\"https://www.openstreetmap.org/copyright\\" target=\\"_blank\\">OpenStreetMap contributors</a>'}).addTo(map);";
+        const patchedHtml = html.replace(oldTiles, newTiles);
+        if (patchedHtml === html) throw new Error("Could not find the old CARTO basemap declaration in the atlas payload.");
         document.open();
-        document.write(html);
+        document.write(patchedHtml);
         document.close();
       } catch (err) {
         spinner.style.display = "none";
