@@ -9,6 +9,7 @@ An interactive, browser-based atlas for exploring all 82 Sarawak state constitue
 - Search by constituency or candidate name.
 - Filter by party and contested/uncontested status.
 - Switch the map between the 2026 nomination snapshot and ten past state elections (1979–2021).
+- View an overall election summary for each selected year, including original seat count, seats won by party/coalition, candidates, valid votes and popular-vote shares. The 2026 view is a nomination snapshot, not a result.
 - Colour historical maps by winning party or coalition, with a distinct mixed-predecessor colour where old seat results disagree.
 - Explore candidate-level results for ten Sarawak state elections from 1979 to 2021.
 - Responsive layout for desktop and mobile.
