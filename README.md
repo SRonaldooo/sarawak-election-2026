@@ -21,7 +21,7 @@ The site entry point is `index.html`. The full atlas is stored as a gzip-compres
 
 ## Run locally
 
-Open `index.html` through a local HTTP server (for example, VS Code Live Server or `python -m http.server`). The site needs an internet connection for Leaflet, map tiles, and the external GeoJSON boundary source.
+Open `index.html` through a local HTTP server (for example, VS Code Live Server or `python -m http.server`). The site needs an internet connection for Leaflet, map tiles, and the external GeoJSON boundary source. The basemap uses the standard OpenStreetMap raster tile service and displays visible attribution; please keep usage to normal interactive viewing (no bulk downloads or prefetching).
 
 ## Enable GitHub Pages
 
