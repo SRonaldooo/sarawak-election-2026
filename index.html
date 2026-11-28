@@ -53,6 +53,10 @@
         const tooltipReplacement = "function tooltipHTML(s){if(state.mapYear&&state.mapYear!=='2026'&&window.__sarawakHistoryTooltip)return window.__sarawakHistoryTooltip(String(s.code).padStart(2,'0'),state.mapYear);const st=statusOf(s);";
         if (!yearReadyHtml.includes(tooltipMarker)) throw new Error("Could not find the map tooltip function needed for election-year mode.");
         yearReadyHtml = yearReadyHtml.replace(tooltipMarker, tooltipReplacement);
+        const tooltipBind = "layer.bindTooltip(tooltipHTML(s),{sticky:true,direction:'auto',opacity:.98});";
+        const tooltipBindDynamic = "layer.bindTooltip(()=>tooltipHTML(s),{sticky:true,direction:'auto',opacity:.98});";
+        if (!yearReadyHtml.includes(tooltipBind)) throw new Error("Could not find tooltip binding for historical year updates.");
+        yearReadyHtml = yearReadyHtml.replace(tooltipBind, tooltipBindDynamic);
         const historyScript = '<script src="./history-ui.js"></scr' + 'ipt>';
         const historyMapScript = '<script src="./history-map-ui.js"></scr' + 'ipt>';
         const enhancedHtml = yearReadyHtml.replace("</body>", historyScript + historyMapScript + "</body>");
