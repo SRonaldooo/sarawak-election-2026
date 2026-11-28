@@ -5,32 +5,41 @@ An interactive, browser-based atlas for exploring all 82 Sarawak state constitue
 ## Features
 
 - Hover over a constituency to preview its nominees.
-- Click a constituency to open its full candidate list.
+- Click a constituency to open the current candidate list and historical election records.
 - Search by constituency or candidate name.
 - Filter by party and contested/uncontested status.
+- Explore candidate-level results for ten Sarawak state elections from 1979 to 2021.
 - Responsive layout for desktop and mobile.
 
 ## Data and methodology
 
-- Candidate roster: Bernama / SPR nomination dashboard, as captured after nominations closed on 28 November 2026.
-- Boundary layer: Sarawak 2015 DUN delimitation dataset (82 constituencies).
-- The map is a nomination snapshot, not an election result. A seat with one GPS nominee is labelled returned unopposed.
-- Boundary geometries are indicative and should not be treated as cadastral survey lines.
+- Current candidate roster: Bernama / SPR nomination dashboard, as captured after nominations closed on 28 November 2026.
+- Current boundary layer: Sarawak 2015 DUN delimitation dataset (82 constituencies).
+- Historical candidate-level results: Tindak Malaysia's public historical election-results repository.
+- Historical elections included: 1979, 1983, 1987, 1991, 1996, 2001, 2006, 2011, 2016 and 2021.
+- Historical predecessor relationships are linked using the published 1987, 1996, 2005 and 2015 redelineation-impact tables.
 
-The site entry point is `index.html`. The full atlas is stored as a gzip-compressed Base64 payload in `atlas.gz.b64`; the landing page expands it in the browser. This keeps the repository simple while preserving a single-file atlas.
+**Important boundary caveat:** an old election result belongs to the constituency boundaries used for that election. Where a present-day DUN seat was created from, divided across, or substantially changed from older constituencies, the atlas lists the relevant predecessor-seat results separately. It does not combine their votes or pretend they are exact vote totals for today's boundaries. Some predecessor links are indicative where source crosswalks describe changed boundaries or a seat's formation from multiple areas. Candidate/vote fields absent from the source are displayed as “Not recorded”, not zero.
+
+The 2026 map is a nomination snapshot, not election results. A single GPS nominee is labelled returned unopposed. Boundary geometries are indicative and should not be treated as cadastral survey lines.
+
+## Files
+
+- `index.html` — GitHub Pages loader.
+- `atlas.gz.b64` — gzip-compressed atlas payload.
+- `history-ui.js` — historical detail-panel rendering and boundary caveats.
+- `history.json` — normalized candidate-level results and predecessor-seat links.
+- `README.md` — sources and methodology.
 
 ## Run locally
 
-Open `index.html` through a local HTTP server (for example, VS Code Live Server or `python -m http.server`). The site needs an internet connection for Leaflet, map tiles, and the external GeoJSON boundary source. The basemap uses the standard OpenStreetMap raster tile service and displays visible attribution; please keep usage to normal interactive viewing (no bulk downloads or prefetching).
-
-## Enable GitHub Pages
-
-In the repository, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose **main** and **/(root)**, then save.
+Open `index.html` through a local HTTP server (for example, `python -m http.server`). The site needs an internet connection for Leaflet, OpenStreetMap tiles, the external GeoJSON boundary source, and the historical JSON file. The basemap uses the standard OpenStreetMap raster tile service and displays visible attribution; please keep usage to normal interactive viewing (no bulk downloads or prefetching).
 
 ## Sources
 
 - [Bernama / SPR candidate dashboard](https://election.bernama.com/prn/sarawak/2026/penamaan/?detail=candidates&lang=en)
 - [2015 DUN boundary dataset](https://electiondata.my/data-catalogue/sarawak-2015-dun/)
 - [2026 proposed redelineation dataset](https://electiondata.my/data-catalogue/sarawak-2026-dun/)
+- [Tindak Malaysia historical election results and redelineation-impact tables](https://github.com/TindakMalaysia/HISTORICAL-ELECTION-RESULTS)
 - [Tindak Malaysia election map notes](https://www.tindakmalaysia.org/sarawak-election-site)
 - [SPR list of Sarawak DUN seats](https://spr.gov.my/wp-content/uploads/2026/11/LAMPIRAN-D_SENARAI-PARLIMEN-DUN-SARAWAK.pdf)
