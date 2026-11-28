@@ -41,8 +41,11 @@
         const newTiles = `L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'}).addTo(map);`;
         const patchedHtml = html.replace(oldTiles, newTiles);
         if (patchedHtml === html) throw new Error("Could not find the old CARTO basemap declaration in the atlas payload.");
+        const historyScript = '<script src="./history-ui.js"></scr' + 'ipt>';
+        const enhancedHtml = patchedHtml.replace("</body>", historyScript + "</body>");
+        if (enhancedHtml === patchedHtml) throw new Error("Could not find the atlas body end for the history panel.");
         document.open();
-        document.write(patchedHtml);
+        document.write(enhancedHtml);
         document.close();
       } catch (err) {
         spinner.style.display = "none";
