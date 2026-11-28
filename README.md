@@ -8,6 +8,8 @@ An interactive, browser-based atlas for exploring all 82 Sarawak state constitue
 - Click a constituency to open the current candidate list and historical election records.
 - Search by constituency or candidate name.
 - Filter by party and contested/uncontested status.
+- Switch the map between the 2026 nomination snapshot and ten past state elections (1979–2021).
+- Colour historical maps by winning party or coalition, with a distinct mixed-predecessor colour where old seat results disagree.
 - Explore candidate-level results for ten Sarawak state elections from 1979 to 2021.
 - Responsive layout for desktop and mobile.
 
@@ -19,6 +21,8 @@ An interactive, browser-based atlas for exploring all 82 Sarawak state constitue
 - Historical elections included: 1979, 1983, 1987, 1991, 1996, 2001, 2006, 2011, 2016 and 2021.
 - Historical predecessor relationships are linked using the published 1987, 1996, 2005 and 2015 redelineation-impact tables.
 
+**Map-year colouring:** 2026 is a nomination snapshot (contested versus returned unopposed), not a result map. For 2021 and 2016, party/coalition colours follow the same 82-seat layout. For earlier years, current map polygons use the linked predecessor-seat results: a polygon receives a party/coalition colour when its linked predecessors agree, and amber when those predecessor winners differ. These are historical predecessor outcomes, not reconstructed modern-boundary vote totals.
+
 **Important boundary caveat:** an old election result belongs to the constituency boundaries used for that election. Where a present-day DUN seat was created from, divided across, or substantially changed from older constituencies, the atlas lists the relevant predecessor-seat results separately. It does not combine their votes or pretend they are exact vote totals for today's boundaries. Some predecessor links are indicative where source crosswalks describe changed boundaries or a seat's formation from multiple areas. Candidate/vote fields absent from the source are displayed as “Not recorded”, not zero.
 
 The 2026 map is a nomination snapshot, not election results. A single GPS nominee is labelled returned unopposed. Boundary geometries are indicative and should not be treated as cadastral survey lines.
@@ -27,7 +31,8 @@ The 2026 map is a nomination snapshot, not election results. A single GPS nomine
 
 - `index.html` — GitHub Pages loader.
 - `atlas.gz.b64` — gzip-compressed atlas payload.
-- `history-ui.js` — historical detail-panel rendering and boundary caveats.
+- `history-ui.js` — historical detail-panel rendering and shared historical-data loading.
+- `history-map-ui.js` — election-year selector, historical map colours, legend and predecessor-aware tooltips.
 - `history.json` — normalized candidate-level results and predecessor-seat links.
 - `README.md` — sources and methodology.
 
