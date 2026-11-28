@@ -1,6 +1,12 @@
 (() => {
   if (window.__sarawakHistoryMapUIInstalled) return;
   window.__sarawakHistoryMapUIInstalled = true;
+  const context = window.__sarawakMapContext;
+  if (!context) {
+    console.error("Sarawak history map: map context was not exposed by the atlas loader.");
+    return;
+  }
+  const { state, map, byCode, styleFor } = context;
 
   const YEARS = [2026, 2021, 2016, 2011, 2006, 2001, 1996, 1991, 1987, 1983, 1979];
   const PALETTE = {
@@ -172,7 +178,7 @@
     control.onAdd = () => {
       root = L.DomUtil.create("div", "history-map-control");
       const options = YEARS.map(year =>
-        '<option value="' + year + '"' + (year !== 2026 && !historyData ? " disabled" : "") + '>' +
+        '<option value="' + year + '">' +
         (year === 2026 ? "2026 · nomination snapshot" : year + " · election results") + '</option>'
       ).join("");
       root.innerHTML = '<div class="hm-title">MAP ELECTION YEAR</div>' +
@@ -203,9 +209,32 @@
       }
     }
     renderControl();
+    if (state.layer && String(state.mapYear) !== "2026") state.layer.setStyle(styleFor);
   }
 
   window.addEventListener("sarawak-history-ready", refreshHistoricalData);
+
+  // Load independently of the detail-panel script so the map selector cannot
+  // remain locked merely because the other script's fetch/event failed.
+  if (!historyData) {
+    fetch("./history.json", { cache: "no-cache" })
+      .then(response => {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(data => {
+        historyData = data;
+        window.__sarawakHistoryData = data;
+        refreshHistoricalData();
+      })
+      .catch(error => {
+        console.error("Sarawak history map data failed to load:", error);
+        if (root) root.querySelector("#historyMapNote").textContent =
+          "Historical results could not be loaded (" + error.message + "). Refresh the page or check the history.json file.";
+      });
+  } else {
+    refreshHistoricalData();
+  }
   map.on("layeradd", () => queueMicrotask(installControl));
   installControl();
 
